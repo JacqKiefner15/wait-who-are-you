@@ -1,0 +1,159 @@
+<div class="container-fluid contact-page">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="page-header text-center mb-5">
+        <div class="contact-icon mb-4">
+          💌✨💕✨💌
+        </div>
+        <h1 class="display-3 mb-4">Get in Touch</h1>
+        <p class="lead">
+          Hey beautiful! We absolutely love hearing from our amazing listeners! 
+          Drop us a line and let's chat! 💖
+        </p>
+      </div>
+
+      <div class="row">
+        <!-- Contact Form -->
+        <div class="col-lg-8 mb-5">
+          <div class="contact-form-card">
+            <h3 class="mb-4">Send us a Message</h3>
+            
+            <!-- Success Message -->
+            <div *ngIf="isSubmitted" class="alert alert-success" role="alert">
+              <i class="fas fa-heart me-2"></i>
+              <strong>Yay!</strong> Your message has been sent successfully! We'll get back to you super soon! 💕
+            </div>
+
+            <form (ngSubmit)="onSubmit()" #contactFormRef="ngForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="name" class="form-label">
+                    <i class="fas fa-user me-2"></i>Your Name *
+                  </label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="name" 
+                    [(ngModel)]="contactForm.name"
+                    name="name"
+                    required
+                    placeholder="What should we call you?"
+                  >
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="email" class="form-label">
+                    <i class="fas fa-envelope me-2"></i>Email Address *
+                  </label>
+                  <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    [(ngModel)]="contactForm.email"
+                    name="email"
+                    required
+                    placeholder="your.email@example.com"
+                  >
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="subject" class="form-label">
+                  <i class="fas fa-tag me-2"></i>Subject *
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="subject" 
+                  [(ngModel)]="contactForm.subject"
+                  name="subject"
+                  required
+                  placeholder="What's this about?"
+                >
+              </div>
+              
+              <div class="mb-4">
+                <label for="message" class="form-label">
+                  <i class="fas fa-comment-dots me-2"></i>Message *
+                </label>
+                <textarea 
+                  class="form-control" 
+                  id="message" 
+                  rows="6"
+                  [(ngModel)]="contactForm.message"
+                  name="message"
+                  required
+                  placeholder="Tell us everything! We love long messages! ✨"
+                ></textarea>
+              </div>
+              
+              <div class="text-center">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary btn-lg"
+                  [disabled]="!contactFormRef.form.valid || isSubmitting"
+                >
+                  <span *ngIf="isSubmitting">
+                    <i class="fas fa-spinner fa-spin me-2"></i>Sending...
+                  </span>
+                  <span *ngIf="!isSubmitting">
+                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Contact Info Sidebar -->
+        <div class="col-lg-4">
+          <div class="contact-info-card">
+            <h4 class="mb-4">Let's Connect!</h4>
+            
+            <div class="contact-item mb-4">
+              <div class="contact-icon">
+                <i class="fab fa-youtube"></i>
+              </div>
+              <div class="contact-details">
+                <h5>YouTube Channel</h5>
+                <p>Watch all our episodes and behind-the-scenes content!</p>
+                <a href="https://www.youtube.com/@WaitWhoAreYouOfficial" target="_blank" class="btn btn-outline-primary btn-sm">
+                  Visit Channel
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item mb-4">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-details">
+                <h5>Response Time</h5>
+                <p>We typically respond within 24-48 hours! Sometimes sooner if we're feeling extra chatty! 💕</p>
+              </div>
+            </div>
+
+            <div class="contact-item mb-4">
+              <div class="contact-icon">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div class="contact-details">
+                <h5>What We Love</h5>
+                <p>Feedback, suggestions, funny stories, episode requests, or just saying hi! We love it all!</p>
+              </div>
+            </div>
+
+            <div class="social-links-contact mt-4">
+              <h5 class="mb-3">Follow Us</h5>
+              <div class="social-buttons">
+                <a href="https://www.youtube.com/@WaitWhoAreYouOfficial" target="_blank" class="social-btn youtube">
+                  <i class="fab fa-youtube"></i>
+                </a>
+                <!-- Add more social links as needed -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
